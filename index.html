@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Headmaster Protocol</title>
+<meta name="claude:search" content="Site de présentation du jeu vidéo Headmaster Protocol, un jeu d'action 3D dans un lycée contaminé. On y découvre l'histoire, les trois boss et leur musique, les armes, les ennemis, les étages du lycée et des captures du jeu. Page sombre aux couleurs brique, prune et vert fluo, avec une grande affiche. Landing page, site vitrine de jeu.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lundi matin, 7 h 42. Le lycée est vide, les fenêtres sont vertes et les profs aussi. Headmaster Protocol, un jeu d'action 3D où la règle est une épée.">
+<meta name="theme-color" content="#241a2e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Headmaster Protocol">
+<meta property="og:description" content="Le lycée est contaminé. Attrape ta règle et soigne le Directeur.">
+<!-- Une fois le site en ligne, mets ici l'adresse complète (https://ton-site/images/partage.jpg) pour que l'image s'affiche sur Discord et les réseaux. -->
+<meta property="og:image" content="images/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/arme_regle.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--nuit:#241a2e;--fond:#181020;--brique:#8d3a36;--creme:#fff1e3;--doux:#d9c6cf;--vert:#5dff86}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--nuit);color:var(--creme);font:17px/1.6 Saira,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+h3{font-size:22px;line-height:1.2;margin:0}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--vert);outline-offset:3px}
+.bande{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.bande>*{max-width:1240px;margin-inline:auto}
+.intro{margin-bottom:clamp(28px,4vw,52px)}
+.intro p{margin:14px 0 0;color:var(--doux)}
+
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:8px 26px;padding:8px max(5vw,16px);background:#181020f2}
+header b{font:400 20px/1 "Saira Stencil One",Impact,sans-serif;margin-right:auto}
+header a{text-decoration:none;display:flex;align-items:center;min-height:44px}
+header nav{display:flex;gap:22px}
+header nav a:hover{color:var(--vert)}
+
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 26px;border:0;border-radius:4px;background:var(--vert);color:#10240f;font:700 17px/1.2 Saira,"Segoe UI",sans-serif;text-decoration:none;cursor:pointer}
+.bouton:hover{background:#fff}
+.bouton.second{background:#fff1e3;color:var(--nuit)}
+.bientot{display:inline-flex;align-items:center;min-height:52px;font-weight:700;color:var(--vert);font-size:19px}
+
+.affiche{position:relative;min-height:min(100svh,900px);display:flex;align-items:center;background:var(--fond);overflow:hidden}
+.affiche picture,.affiche picture img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:cover;object-position:72% 60%}
+.affiche::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181020f5 0,#181020d9 30%,#18102000 60%),linear-gradient(0deg,var(--nuit) 0,#241a2e00 22%)}
+.affiche>div{position:relative;z-index:1;width:100%;max-width:none;padding:100px 0 70px}
+.affiche h1{font-size:clamp(44px,5.4vw,84px)}
+.affiche p{font-size:20px;max-width:33ch;margin:22px 0 30px}
+.actions{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+
+.histoire{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.histoire p+p{margin-top:16px}
+.histoire h2{margin-bottom:22px}
+figure{margin:0}
+.histoire figure img{border-radius:6px}
+.dialogue{margin:0;padding:0;list-style:none;display:grid;gap:10px;margin-top:20px}
+.dialogue li{background:#3a2a47;border-radius:4px 16px 16px 16px;padding:10px 16px;width:fit-content;max-width:92%}
+.dialogue li.toi{background:var(--brique);border-radius:16px 4px 16px 16px;margin-left:auto}
+.dialogue b{display:block;font-size:14px;color:var(--vert)}
+.dialogue .toi b{color:var(--creme)}
+
+#boss{background:var(--fond)}
+.boss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px)}
+.boss article{display:flex;flex-direction:column}
+.boss img{width:100%;aspect-ratio:5/6;object-fit:cover;object-position:50% 40%;border-radius:6px}
+.boss h3{font-size:28px;margin-top:18px}
+.boss .role{color:var(--vert);font-weight:600}
+.boss ul{margin:14px 0 22px;padding:0;list-style:none}
+.boss li{padding:9px 0;border-top:1px solid #ffffff22}
+.boss li b{display:block}
+.boss li span{color:var(--doux);font-size:16px;line-height:1.45;display:block}
+.boss .bouton{margin-top:auto;width:100%}
+
+#armes{background:var(--brique)}
+#armes .intro p{color:var(--creme)}
+.armes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.4vw,48px) clamp(16px,2.4vw,32px)}
+.armes img{height:150px;width:100%;object-fit:contain;margin-bottom:18px;filter:drop-shadow(0 12px 6px #0005);transition:transform .2s}
+.armes article:hover img{transform:translateY(-6px) rotate(-4deg)}
+.armes p{font-size:16px;line-height:1.45;margin-top:4px}
+
+.sbires{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+.sbires img{border-radius:6px}
+.sbires dl{margin:24px 0 0}
+.sbires dt{font-weight:700;font-size:20px}
+.sbires dd{margin:2px 0 18px;color:var(--doux)}
+
+#lycee{background:var(--fond)}
+.etages{list-style:none;margin-block:0;padding:0;border-radius:6px;overflow:hidden}
+.etages li{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:4px 28px;align-items:center;padding:20px clamp(16px,3vw,36px);background:var(--brique);border-bottom:8px solid #e0b9a4}
+.etages li:nth-child(4){background:#6f5b62}
+.etages li:nth-child(5){background:#31263c;border:0}
+.etages strong{font:400 25px/1.1 "Saira Stencil One",Impact,sans-serif}
+.etages mark{background:none;color:var(--vert);font-weight:700}
+.galerie{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(28px,4vw,52px);padding-bottom:12px;scrollbar-color:var(--brique) transparent}
+.galerie figure{flex:0 0 min(86%,820px);scroll-snap-align:start}
+.galerie img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px}
+figcaption{margin-top:8px;color:var(--doux);font-size:16px}
+.fleches{display:flex;gap:10px;margin-top:14px}
+.fleches button{width:52px;padding:0;font-size:24px}
+
+.fin{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;background:var(--fond)}
+.fin>img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:cover}
+.fin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181020ee,#18102066)}
+.fin>div{position:relative;z-index:1;width:100%}
+.fin p{margin:18px 0 28px;font-size:19px}
+footer{background:var(--fond);padding:28px max(5vw,16px);color:var(--doux);font-size:15px}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+
+@media(max-width:860px){
+ header nav{display:none}
+ .affiche{min-height:min(100svh,860px);align-items:flex-start}
+ .affiche picture img{object-position:50% 100%}
+ .affiche::after{background:linear-gradient(180deg,#181020f7 0,#181020e0 38%,#18102000 62%),linear-gradient(0deg,var(--nuit) 0,#241a2e00 12%)}
+ .affiche>div{padding:84px 0 0}
+ .affiche p{font-size:18px;margin:14px 0 18px}
+ .histoire,.sbires{grid-template-columns:minmax(0,1fr)}
+ .armes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .armes img{height:110px}
+}
+@media(max-width:700px){
+ .boss{grid-template-columns:minmax(0,1fr);gap:52px}
+ .etages li{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Headmaster Protocol</b>
+  <nav aria-label="Menu">
+    <a href="#histoire">Histoire</a><a href="#boss">Boss</a><a href="#armes">Armes</a><a href="#lycee">Le lycée</a>
+  </nav>
+</header>
+
+<main>
+<section class="affiche bande" style="padding-block:0">
+  <picture>
+    <source media="(max-width:860px)" srcset="images/affiche_tel.jpg">
+    <img src="images/affiche1.jpg" alt="Les trois boss du jeu devant l'entrée du lycée : la prof d'histoire, le Directeur avec son mégaphone et le prof de maths">
+  </picture>
+  <div>
+    <h1>HEADMASTER<br>PROTOCOL</h1>
+    <p>Les profs ont la peau verte, le Directeur a un mégaphone, et toi, tu as une règle.</p>
+    <div class="actions">
+      <span data-jouer></span>
+      <button class="bouton second" type="button" data-son="menu">Écouter la musique</button>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="histoire">
+  <div class="histoire">
+    <div>
+      <h2>Lundi matin, 7 h 42</h2>
+      <p>Le bus te dépose devant un lycée désert. Ça n'a même pas sonné. Depuis vendredi soir, une brume verte a envahi les couloirs, les chaises flottent au plafond et les élèves qui entrent ne ressortent plus.</p>
+      <p>Ton amie Léa est restée cachée au CDI. Retrouve-la, comprends ce qui s'est passé vendredi et prépare le remède dans le labo de chimie.</p>
+      <ul class="dialogue" aria-label="Extrait du jeu">
+        <li><b>Tom</b>T'es fou ? Et si tu finis tout vert ?</li>
+        <li class="toi"><b>Toi</b>J'ai ma règle. Ça ira.</li>
+      </ul>
+    </div>
+    <figure><img src="images/bus.jpg" width="1920" height="1080" alt="Un bus scolaire jaune arrive devant le lycée au lever du soleil"></figure>
+  </div>
+</section>
+
+<section class="bande" id="boss">
+  <div class="intro">
+    <h2>Trois cours à ne pas sécher</h2>
+    <p>Chaque boss se bat avec sa matière et a sa propre musique. Elle accélère quand il perd la moitié de sa vie.</p>
+  </div>
+  <div class="boss" id="liste-boss"></div>
+</section>
+
+<section class="bande" id="armes">
+  <div class="intro">
+    <h2>Tout est dans la trousse</h2>
+    <p>Huit fournitures scolaires à trouver dans les salles de classe ou à acheter, puis à améliorer jusqu'au niveau 5.</p>
+  </div>
+  <div class="armes" id="liste-armes"></div>
+</section>
+
+<section class="bande">
+  <div class="sbires">
+    <figure><img src="images/sbires.jpg" width="1920" height="1080" loading="lazy" alt="Un surveillant, un élève et un concierge contaminés avancent dans un couloir"></figure>
+    <div>
+      <h2>Interdit de courir dans les couloirs</h2>
+      <dl>
+        <dt>Élève contaminé</dt><dd>Il fonce sur toi et frappe au corps à corps.</dd>
+        <dt>Surveillant</dt><dd>Il lance des billets de retard et siffle pour appeler les autres.</dd>
+        <dt>Concierge</dt><dd>Ses éponges explosent en eau. De près, il sort le balai.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="lycee">
+  <div class="intro">
+    <h2>Cinq niveaux à explorer</h2>
+    <p>Un lycée entier, du gymnase au bureau du Directeur, avec des personnages à aider et des quêtes à suivre sur la carte.</p>
+  </div>
+  <ol class="etages">
+    <li><strong>Dernier étage</strong><span>Vie scolaire, salle des profs, archives et <mark>bureau du Directeur</mark></span></li>
+    <li><strong>2e étage</strong><span>Salles de classe, salle informatique et <mark>grande salle de maths</mark></span></li>
+    <li><strong>1er étage</strong><span>Salles de classe, salle de musique et <mark>grande salle d'histoire</mark></span></li>
+    <li><strong>Rez-de-chaussée</strong><span>Hall, cafétéria, CDI et infirmerie</span></li>
+    <li><strong>Sous-sol</strong><span>Gymnase, vestiaires et labo de chimie</span></li>
+  </ol>
+  <div>
+    <div class="galerie" id="galerie" tabindex="0" aria-label="Captures du jeu"></div>
+    <div class="fleches">
+      <button class="bouton second" type="button" id="avant" aria-label="Image précédente">←</button>
+      <button class="bouton second" type="button" id="apres" aria-label="Image suivante">→</button>
+    </div>
+  </div>
+</section>
+
+<section class="fin bande">
+  <img src="images/facade.jpg" loading="lazy" alt="">
+  <div>
+    <h2>Le Directeur t'attend</h2>
+    <p>Un jeu d'action en 3D, en français, à jouer seul au clavier et à la souris sur PC.</p>
+    <div class="actions"><span data-jouer></span></div>
+  </div>
+</section>
+</main>
+
+<footer><div><span>Headmaster Protocol, version Alpha 0.1</span><span>Images prises dans le jeu. Le jeu peut encore changer.</span></div></footer>
+
+<script>
+/* ===== À MODIFIER =====
+   Colle ici l'adresse de téléchargement du jeu (par exemple ta page itch.io).
+   Tant que c'est vide, le site affiche « Bientôt disponible ». */
+const LIEN_DU_JEU = "";
+
+{
+const $ = s => document.querySelector(s);
+
+const boss = [
+  ["boss_histoire", "Mme Bastille", "Prof d'histoire", [
+    ["Waterloo", "Des boulets de canon tombent sur toi et autour de toi."],
+    ["Azincourt", "Une pluie de flèches, puis une deuxième là où tu t'abritais."],
+    ["Charge de Marignan", "Elle fonce en ligne droite, lance en avant."]]],
+  ["boss_maths", "M. Racine", "Prof de maths", [
+    ["Calcul mental", "Des éventails de chiffres lancés vers toi."],
+    ["Pythagore", "De grands triangles se tracent sous tes pieds."],
+    ["Multiplication et trigonométrie", "Des signes géants au sol et une spirale de chiffres tout autour."]]],
+  ["boss_directeur", "Le Directeur", "Chef d'établissement", [
+    ["Avertissements", "Des feuilles qui te poursuivent."],
+    ["Silence !", "L'onde du mégaphone balaie la salle : allonge-toi."],
+    ["Conseil de discipline", "Presque toute la salle devient dangereuse."]]]
+];
+$("#liste-boss").innerHTML = boss.map(([id, nom, role, att]) => `<article>
+  <img src="images/${id}.jpg" width="900" height="1080" loading="lazy" alt="${nom}">
+  <h3>${nom}</h3><div class="role">${role}</div>
+  <ul>${att.map(([n, d]) => `<li><b>${n}</b><span>${d}</span></li>`).join("")}</ul>
+  <button class="bouton second" type="button" data-son="${id}">Écouter son thème</button></article>`).join("");
+
+const armes = [
+  ["regle", "Règle-épée", "Un coup large pour garder tes distances."],
+  ["ciseaux", "Ciseaux-dague", "Des coups très rapides, de tout près."],
+  ["dictionnaire", "Dico-marteau", "Lent, mais il fait très mal."],
+  ["compas", "Compas-fléchette", "Un tir précis à distance."],
+  ["gomme", "Gomme rebondissante", "Elle rebondit sur les murs."],
+  ["equerre", "Équerre-boomerang", "Elle revient vers toi et touche deux fois."],
+  ["stylo", "Stylo-sarbacane", "Des boulettes de papier en rafale."],
+  ["colle", "Bâton de colle", "Il ralentit les ennemis."]
+];
+$("#liste-armes").innerHTML = armes.map(([id, nom, txt]) =>
+  `<article><img src="images/arme_${id}.png" loading="lazy" alt=""><h3>${nom}</h3><p>${txt}</p></article>`).join("");
+
+const vues = [
+  ["combat_histoire", "Waterloo, dans la grande salle d'histoire"],
+  ["combat_maths", "Le cercle trigonométrique de M. Racine"],
+  ["combat_directeur", "Le bureau du Directeur"],
+  ["cdi", "Le CDI, où Léa se cache"],
+  ["labo", "Le labo de chimie, au sous-sol"],
+  ["couloir", "3 h 33, dans le couloir du rez-de-chaussée"],
+  ["classe", "Une salle de classe du 2e étage"]
+];
+const galerie = $("#galerie");
+galerie.innerHTML = vues.map(([id, txt]) =>
+  `<figure><img src="images/${id}.jpg" width="1920" height="1080" loading="lazy" alt="${txt}"><figcaption>${txt}</figcaption></figure>`).join("");
+const glisse = sens => galerie.scrollBy({ left: sens * (galerie.firstElementChild.offsetWidth + 16), behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+$("#avant").onclick = () => glisse(-1);
+$("#apres").onclick = () => glisse(1);
+galerie.onkeydown = e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); glisse(s); } };
+
+for (const z of document.querySelectorAll("[data-jouer]")) {
+  const el = document.createElement(LIEN_DU_JEU ? "a" : "span");
+  el.className = LIEN_DU_JEU ? "bouton" : "bientot";
+  el.textContent = LIEN_DU_JEU ? "Télécharger le jeu" : "Bientôt disponible";
+  if (LIEN_DU_JEU) el.href = LIEN_DU_JEU;
+  z.replaceWith(el);
+}
+
+const lecteur = new Audio(); lecteur.loop = true; lecteur.volume = .6;
+const boutons = [...document.querySelectorAll("[data-son]")];
+let actif = null;
+for (const b of boutons) b.dataset.texte = b.textContent;
+const affiche = () => boutons.forEach(b => b.textContent = b === actif ? "Arrêter la musique" : b.dataset.texte);
+for (const b of boutons) b.onclick = async () => {
+  if (actif === b) { actif = null; lecteur.pause(); return affiche(); }
+  actif = b; lecteur.src = `musiques/${b.dataset.son}.mp3`; affiche();
+  try { await lecteur.play(); } catch (e) { if (actif === b && e.name !== "AbortError") { actif = null; affiche(); } }
+};
+}
+</script>
+</body>
+</html>
