@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Headmaster Protocol</title>
-<meta name="claude:search" content="Site de présentation du jeu vidéo Headmaster Protocol, un jeu d'action 3D dans un lycée contaminé. On y découvre l'histoire, les trois boss et leur musique, les armes, les ennemis, les étages du lycée et des captures du jeu. Page sombre aux couleurs brique, prune et vert fluo, avec une grande affiche. Landing page, site vitrine de jeu.">
+<meta name="claude:search" content="Site de présentation du jeu vidéo Headmaster Protocol, un jeu d'action 3D dans un lycée contaminé. On y découvre l'histoire, les trois boss et leur musique, les armes, les ennemis, les étages du lycée, la ville de la version 1.2 avec ses boutiques, et des captures du jeu. Page sombre aux couleurs brique, prune et vert fluo, avec une grande affiche. Landing page, site vitrine de jeu.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Lundi matin, 7 h 42. Le lycée est vide, les fenêtres sont vertes et les profs aussi. Headmaster Protocol, un jeu d'action 3D où la règle est une épée.">
 <meta name="theme-color" content="#241a2e">
@@ -102,6 +102,19 @@ figcaption{margin-top:8px;color:var(--doux);font-size:16px}
 .fleches{display:flex;gap:10px;margin-top:14px}
 .fleches button{width:52px;padding:0;font-size:24px}
 
+#nouveau{background:var(--creme);color:var(--nuit)}
+#nouveau .intro p{color:#4a3a52}
+.badge{display:inline-block;background:var(--brique);color:var(--creme);font-weight:700;padding:4px 12px;border-radius:4px;margin-bottom:14px}
+#nouveau img{border-radius:6px;width:100%}
+.grande img{aspect-ratio:16/8;object-fit:cover}
+.boutiques{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);margin-top:clamp(28px,4vw,48px)}
+.boutiques img{aspect-ratio:4/3;object-fit:cover}
+.boutiques h3{margin-top:16px;color:var(--brique)}
+.boutiques p{margin-top:6px;font-size:16px;line-height:1.5}
+.basket{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(40px,5vw,72px)}
+.basket h3{font-size:clamp(24px,3vw,32px)}
+.basket p{margin-top:12px}
+.basket .secret{background:var(--nuit);color:var(--vert);font-weight:600;padding:14px 18px;border-radius:6px}
 .fin{position:relative;overflow:hidden;min-height:560px;display:flex;align-items:center;background:var(--fond)}
 .fin>img{position:absolute;inset:0;max-width:none;width:100%;height:100%;object-fit:cover}
 .fin::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181020ee,#18102066)}
@@ -117,7 +130,8 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px
  .affiche::after{background:linear-gradient(180deg,#181020f7 0,#181020e0 38%,#18102000 62%),linear-gradient(0deg,var(--nuit) 0,#241a2e00 12%)}
  .affiche>div{padding:84px 0 0}
  .affiche p{font-size:18px;margin:14px 0 18px}
- .histoire,.sbires{grid-template-columns:minmax(0,1fr)}
+ .histoire,.sbires,.basket{grid-template-columns:minmax(0,1fr)}
+ .boutiques{grid-template-columns:minmax(0,1fr)}
  .armes{grid-template-columns:repeat(2,minmax(0,1fr))}
  .armes img{height:110px}
 }
@@ -133,7 +147,7 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px
 <header>
   <b>Headmaster Protocol</b>
   <nav aria-label="Menu">
-    <a href="#histoire">Histoire</a><a href="#boss">Boss</a><a href="#armes">Armes</a><a href="#lycee">Le lycée</a>
+    <a href="#nouveau">Nouveau : 1.2</a><a href="#histoire">Histoire</a><a href="#boss">Boss</a><a href="#armes">Armes</a><a href="#lycee">Le lycée</a>
   </nav>
 </header>
 
@@ -149,6 +163,24 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px
     <div class="actions">
       <span data-jouer></span>
       <button class="bouton second" type="button" data-son="menu">Écouter la musique</button>
+    </div>
+  </div>
+</section>
+
+<section class="bande" id="nouveau">
+  <div class="intro">
+    <span class="badge">Nouveau · version 1.2</span>
+    <h2>Dehors, toute une ville</h2>
+    <p>Une fois le lycée sauvé, le portail s'ouvre enfin. Derrière : des avenues, un parc, la mairie, un stade et des terrasses de café, à visiter à pied et sans écran de chargement.</p>
+  </div>
+  <figure class="grande"><img src="images/ville_vue.jpg" width="1600" height="900" loading="lazy" alt="La ville vue d'en haut au lever du soleil : immeubles, parc et rues autour du lycée"></figure>
+  <div class="boutiques" id="liste-boutiques"></div>
+  <div class="basket">
+    <figure><img src="images/cour_basket.jpg" width="1600" height="900" loading="lazy" alt="Le terrain de basket bleu dans la cour du lycée"></figure>
+    <div>
+      <h3>Un vrai terrain de basket dans la cour</h3>
+      <p>Ramasse le ballon, garde le clic appuyé et lâche au bon moment. De loin, le panier vaut 3 points.</p>
+      <p class="secret">Et ce n'est pas tout : d'autres surprises t'attendent dans la ville. On ne dit rien, à toi de les trouver.</p>
     </div>
   </div>
 </section>
@@ -229,13 +261,13 @@ footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 28px
 </section>
 </main>
 
-<footer><div><span>Headmaster Protocol, version Alpha 0.1</span><span>Images prises dans le jeu. Le jeu peut encore changer.</span></div></footer>
+<footer><div><span>Headmaster Protocol, version 1.2</span><span>Images prises dans le jeu. Le jeu peut encore changer.</span></div></footer>
 
 <script>
 /* ===== À MODIFIER =====
    Colle ici l'adresse de téléchargement du jeu (par exemple ta page itch.io).
    Tant que c'est vide, le site affiche « Bientôt disponible ». */
-const LIEN_DU_JEU = "https://github.com/ereven84/headmaster-protocol/releases/download/Game/HEADMASTER.PROTOCOL.1.0.zip";
+const LIEN_DU_JEU = "https://github.com/ereven84/headmaster-protocol/releases/download/HMP_1.2/Headmaster.Protocol.1.2.zip";
 
 {
 const $ = s => document.querySelector(s);
@@ -273,7 +305,17 @@ const armes = [
 $("#liste-armes").innerHTML = armes.map(([id, nom, txt]) =>
   `<article><img src="images/arme_${id}.png" loading="lazy" alt=""><h3>${nom}</h3><p>${txt}</p></article>`).join("");
 
+const boutiques = [
+  ["ville_coiffeur", "Salon de coiffure", "Crête, afro, mèche ou queue de cheval, et dix couleurs. Tu te vois en direct avant de payer."],
+  ["ville_vetements", "Mode & Co", "Change ton haut et ton pantalon, ajoute une casquette, des lunettes de soleil ou même une couronne."],
+  ["ville_boulangerie", "La boulangerie", "Cookies, sandwichs et boissons pour reprendre des forces entre deux balades."]
+];
+$("#liste-boutiques").innerHTML = boutiques.map(([id, nom, txt]) =>
+  `<article><img src="images/${id}.jpg" loading="lazy" alt="${nom}"><h3>${nom}</h3><p>${txt}</p></article>`).join("");
+
 const vues = [
+  ["ville_boutiques", "La rue des boutiques, en ville"],
+  ["ville_rue", "L'avenue qui mène au lycée"],
   ["combat_histoire", "Waterloo, dans la grande salle d'histoire"],
   ["combat_maths", "Le cercle trigonométrique de M. Racine"],
   ["combat_directeur", "Le bureau du Directeur"],
